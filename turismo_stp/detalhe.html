@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhe do Destino | STP Guide</title>
+  <link class="link-meta" rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body class="detail-page">
+  <!-- Navegação -->
+  <nav class="navbar scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">STP Guide</a>
+      <ul class="nav-menu">
+        <li><a href="index.html#pontos" class="nav-link" data-i18n="nav_destinos">Destinos</a></li>
+        <li><a href="index.html#hoteis" class="nav-link" data-i18n="nav_hoteis">Hotéis</a></li>
+        <li><a href="index.html#historia" class="nav-link" data-i18n="nav_historia">História</a></li>
+      </ul>
+      <div class="user-area" style="display:flex; align-items:center;">
+        <div id="detailUserArea" style="display:flex; align-items:center; gap:16px;">
+          <!-- Injetado dinamicamente via JS -->
+        </div>
+        <button id="btnLang" class="btn-guest" style="padding:6px 14px; font-size:0.85rem; border-radius:99px; margin-left:15px; background:transparent; color:inherit; border:1px solid currentColor;" type="button">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="detail-shell">
+    <div id="detailState" class="detail-state" data-i18n="txt_carregando_detalhes">A carregar detalhes do destino...</div>
+
+    <article id="detailContent" hidden>
+      <!-- Hero de Detalhe -->
+      <section class="detail-hero" style="padding: 0;">
+        <div class="detail-hero-media">
+          <img id="detailHeroImage" src="" alt="Imagem do local">
+        </div>
+        <div class="detail-hero-copy">
+          <p id="detailKicker" class="detail-kicker">Destino</p>
+          <h1 id="detailTitle">Nome do Local</h1>
+          <p id="detailSubtitle" class="detail-subtitle">Subtítulo ou lema do local</p>
+          <div id="detailMeta" class="detail-meta">
+            <!-- Distrito e Categoria -->
+          </div>
+          <div id="detailActions" class="local-actions">
+            <!-- Botão de favoritos e Login -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid de Conteúdo -->
+      <section class="detail-grid" style="padding: 40px 0 0 0;">
+        <div class="detail-main">
+          <h2 data-i18n="txt_sobre_local">Sobre o Local</h2>
+          <div id="detailDescription" class="detail-description">
+            <!-- Descrição dinâmica em parágrafos -->
+          </div>
+        </div>
+        <aside class="detail-side">
+          <h2 data-i18n="txt_destaques">Destaques</h2>
+          <div id="detailTags" class="detail-tags">
+            <!-- Tags de serviços/extras -->
+          </div>
+          <div id="detailPrice" class="detail-price">
+            <!-- Preço/Categoria -->
+          </div>
+        </aside>
+      </section>
+
+      <!-- Secção de Galeria Secundária -->
+      <section class="detail-gallery-section" style="padding: 60px 0 0 0;">
+        <div class="detail-section-header">
+          <span class="section-kicker" data-i18n="txt_visualizar">Visualizar</span>
+          <h2 data-i18n="txt_galeria_fotos">Galeria de Fotos</h2>
+          <p class="subtitle" data-i18n="txt_descobre_ambiente">Descobre o ambiente do local através de fotos captadas pelos visitantes.</p>
+        </div>
+        <div id="detailGallery" class="detail-gallery">
+          <!-- Grelha de fotos injetada via JS -->
+        </div>
+      </section>
+
+      <!-- Painel de Avaliações -->
+      <section id="detailReviewsPanel" class="reviews-panel" style="margin-top: 60px; padding: 40px;">
+        <!-- Cabeçalho, Formulário de Avaliação e Comentários injetados via JS -->
+      </section>
+    </article>
+  </main>
+
+  <script src="i18n.js?v=1.1"></script>
+  <script src="detalhe.js?v=1.1"></script>
+</body>
+</html>

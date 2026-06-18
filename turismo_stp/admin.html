@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | STP Guide</title>
+  <link class="link-meta" rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body class="profile-page">
+  <!-- Navegação superior -->
+  <nav class="navbar scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" data-i18n="admin_brand">Painel Administrativo</a>
+      <div class="user-area" style="display:flex; align-items:center; gap:16px;">
+        <a href="index.html" class="user-profile-link" data-i18n="btn_voltar_site">Voltar ao site</a>
+        <button id="btnLogoutAdmin" class="user-logout user-login-btn" type="button" data-i18n="btn_terminar_sessao">Terminar Sessão</button>
+        <button id="btnLang" class="btn-guest" style="padding:6px 14px; font-size:0.85rem; border-radius:99px; background:transparent; color:inherit; border:1px solid currentColor;" type="button">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="profile-main">
+    <div class="admin-card">
+      <div class="admin-header">
+        <div>
+          <h2 data-i18n="admin_title">Painel de Gestão (CRUD)</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;" data-i18n="admin_subtitle">Gere os destinos, alojamentos, categorias e conteúdos estáticos do site.</p>
+        </div>
+      </div>
+
+      <!-- Abas de navegação interna do Admin -->
+      <div class="tabs-container">
+        <button class="tab-btn active" data-tab="locais" data-i18n="tab_locais">Gestão de Locais</button>
+        <button class="tab-btn" data-tab="categorias" data-i18n="tab_categorias">Categorias</button>
+        <button class="tab-btn" data-tab="conteudo" data-i18n="tab_conteudo">Conteúdos do Site</button>
+      </div>
+
+      <!-- Painel 1: Locais -->
+      <div id="pane-locais" class="admin-content-pane active">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center;">
+          <h3 data-i18n="admin_title_locais">Lista de Locais / Hotéis</h3>
+          <button id="btnNewLocal" class="btn btn-primary" style="padding:8px 18px; font-size:0.85rem;" type="button" data-i18n="btn_novo_local">Novo Local</button>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="tbl_id">ID</th>
+              <th data-i18n="tbl_nome">Nome</th>
+              <th data-i18n="tbl_categoria">Categoria</th>
+              <th data-i18n="tbl_distrito">Distrito</th>
+              <th data-i18n="tbl_slider">Slider?</th>
+              <th data-i18n="tbl_acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="locaisTbody">
+            <tr>
+              <td colspan="6" style="text-align:center;">Carregando locais...</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Formulário de Criar/Editar Local -->
+        <div id="localFormBox" class="admin-form-box" style="display:none;">
+          <h3 id="localFormTitle" data-i18n="admin_title_edit_local">Criar Novo Local</h3>
+          <form id="localForm">
+            <input type="hidden" id="localId">
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="localNome" data-i18n="label_local_nome">Nome do Local *</label>
+                <input type="text" id="localNome" required placeholder="Ex.: Praia Piscina">
+              </div>
+              <div class="input-group">
+                <label for="localSubtitulo" data-i18n="label_local_subtitulo">Subtítulo / Destaque</label>
+                <input type="text" id="localSubtitulo" placeholder="Ex.: Piscina Natural, 5 Estrelas...">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="localDescricao" data-i18n="label_local_descricao">Descrição Detalhada *</label>
+              <textarea id="localDescricao" rows="6" required style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid rgba(11,35,27,0.15); font-family:inherit; font-size:0.95rem;" placeholder="Escreve aqui a descrição completa que aparecerá na página de detalhe..."></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="localDistrito" data-i18n="label_local_distrito">Distrito</label>
+                <input type="text" id="localDistrito" placeholder="Ex.: São Tomé, Lobata, Caué...">
+              </div>
+              <div class="input-group">
+                <label for="localCategoria" data-i18n="label_local_categoria">Categoria *</label>
+                <select id="localCategoria" required style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid rgba(11,35,27,0.15); font-family:inherit; font-size:0.95rem;">
+                  <!-- Categorias dinâmicas -->
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="localPreco" data-i18n="label_local_preco">Preço (Se aplicável)</label>
+                <input type="text" id="localPreco" placeholder="Ex.: 120$/noite, Grátis...">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="localImagemFile" data-i18n="label_local_imagem">Escolher Imagem de Capa</label>
+                <input type="file" id="localImagemFile" accept="image/*">
+                <input type="hidden" id="localImagemPath">
+              </div>
+              <div class="input-group">
+                <label for="localGaleriaFiles" data-i18n="label_local_galeria">Adicionar Imagens à Galeria (Múltiplas)</label>
+                <input type="file" id="localGaleriaFiles" accept="image/*" multiple>
+                <textarea id="localGalleryPaths" readonly style="margin-top:10px; font-size:0.8rem; height:40px; width:100%; resize:none; padding:8px; border-radius:var(--radius-sm); border:1px solid rgba(11,35,27,0.1); background:#f4f4f4;" placeholder="Caminhos das imagens da galeria..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="localLatitude" data-i18n="label_local_lat">Latitude (Opcional)</label>
+                <input type="number" id="localLatitude" step="0.000001" placeholder="Ex.: 0.337500">
+              </div>
+              <div class="input-group">
+                <label for="localLongitude" data-i18n="label_local_lng">Longitude (Opcional)</label>
+                <input type="number" id="localLongitude" step="0.000001" placeholder="Ex.: 6.726100">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="localExtras" data-i18n="label_local_extras">Extras (Separados por vírgula)</label>
+              <input type="text" id="localExtras" placeholder="Ex.: Wi-Fi, Restaurante, Piscina, Ar Condicionado">
+            </div>
+
+            <div class="input-group" style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+              <input type="checkbox" id="localMostrarSlider" style="width:auto; margin:0;">
+              <label for="localMostrarSlider" style="margin:0; text-transform:none; font-weight:500;" data-i18n="label_local_slider">Mostrar este local/hotel no carrossel de destaques da página inicial</label>
+            </div>
+
+            <div id="localMsg" class="auth-msg" role="alert" style="margin-top:20px;"></div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-i18n="btn_guardar">Guardar Local</button>
+              <button id="btnCancelLocal" class="btn btn-secondary" type="button" data-i18n="btn_cancelar">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Painel 2: Categorias -->
+      <div id="pane-categorias" class="admin-content-pane">
+        <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:45px;">
+          <div>
+            <h3 data-i18n="admin_title_categorias">Lista de Categorias</h3>
+            <table class="admin-table" style="margin-top:20px;">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_id">ID</th>
+                  <th data-i18n="tbl_nome">Nome da Categoria</th>
+                  <th data-i18n="tbl_acoes">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="categoriasTbody">
+                <tr>
+                  <td colspan="3" style="text-align:center;">Carregando categorias...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-form-box" style="margin-top:0; height:fit-content;">
+            <h3 id="catFormTitle" data-i18n="admin_title_add_cat">Adicionar Categoria</h3>
+            <form id="categoriaForm">
+              <input type="hidden" id="categoriaId">
+              <div class="input-group">
+                <label for="categoriaNome" data-i18n="label_cat_nome">Nome da Categoria *</label>
+                <input type="text" id="categoriaNome" required placeholder="Ex.: Desporto, Aventura...">
+              </div>
+              <div id="categoriaMsg" class="auth-msg" role="alert"></div>
+              <div class="form-actions" style="margin-top:16px;">
+                <button class="btn btn-primary" type="submit" style="width:100%;" data-i18n="btn_guardar_cat">Guardar Categoria</button>
+                <button id="btnCancelCategory" class="btn btn-secondary" type="button" style="display:none; width:100%;" data-i18n="btn_cancelar">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel 3: Conteúdos Estáticos -->
+      <div id="pane-conteudo" class="admin-content-pane">
+        <h3 data-i18n="admin_title_textos">Editar Textos do Site</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;" data-i18n="admin_desc_textos">Atualiza os títulos, parágrafos de história e contactos gerais do rodapé.</p>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="tbl_chave">Chave</th>
+              <th data-i18n="tbl_valor">Valor Atual (Prévia)</th>
+              <th data-i18n="tbl_acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="conteudoTbody">
+            <tr>
+              <td colspan="3" style="text-align:center;">Carregando conteúdos...</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Form de Edição de Conteúdo -->
+        <div id="conteudoFormBox" class="admin-form-box" style="display:none;">
+          <h3 data-i18n="admin_edit_conteudo">Editar Conteúdo</h3>
+          <form id="conteudoForm">
+            <div class="input-group">
+              <label for="conteudoChave" data-i18n="label_chave">Identificador (Chave)</label>
+              <input type="text" id="conteudoChave" readonly style="background:#f4f4f4;">
+            </div>
+            <div class="input-group">
+              <label for="conteudoValor" data-i18n="label_valor">Texto / Valor</label>
+              <textarea id="conteudoValor" rows="6" style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid rgba(11,35,27,0.15); font-family:inherit; font-size:0.95rem;"></textarea>
+            </div>
+            <div id="conteudoMsg" class="auth-msg" role="alert"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-i18n="btn_atualizar_texto">Atualizar Texto</button>
+              <button id="btnCancelConteudo" class="btn btn-secondary" type="button" data-i18n="btn_cancelar">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="i18n.js?v=1.1"></script>
+  <script src="admin.js?v=1.1"></script>
+</body>
+</html>

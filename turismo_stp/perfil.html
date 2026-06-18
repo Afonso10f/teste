@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Minha Área | STP Guide</title>
+  <link class="link-meta" rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body class="profile-page">
+  <!-- Navegação -->
+  <nav class="navbar scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">STP Guide</a>
+      <ul class="nav-menu">
+        <li><a href="index.html#pontos" class="nav-link" data-i18n="nav_destinos">Destinos</a></li>
+        <li><a href="index.html#hoteis" class="nav-link" data-i18n="nav_hoteis">Hotéis</a></li>
+        <li><a href="index.html#historia" class="nav-link" data-i18n="nav_historia">História</a></li>
+      </ul>
+      <div id="profileUserArea" class="user-area" style="display:flex; align-items:center;">
+        <a href="index.html" class="user-profile-link" data-i18n="btn_voltar_site">Voltar ao site</a>
+        <button id="btnProfileLogout" class="user-logout user-login-btn" type="button" data-i18n="btn_sair">Sair</button>
+        <button id="btnLang" class="btn-guest" style="padding:6px 14px; font-size:0.85rem; border-radius:99px; margin-left:10px; background:transparent; color:inherit; border:1px solid currentColor;" type="button">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="profile-main">
+    <!-- Hero Secção do Perfil -->
+    <section class="profile-hero">
+      <div class="profile-hero-copy">
+        <span class="profile-eyebrow" data-i18n="profile_kicker">Área do Membro</span>
+        <h1 id="profileName">Carregando Perfil...</h1>
+        <p id="profileEmail" style="color: var(--text-muted); font-size: 1.1rem; margin-top: 4px;"></p>
+      </div>
+      <div class="profile-hero-card">
+        <span data-i18n="profile_card_title">A tua Conta</span>
+        <strong data-i18n="profile_card_subtitle">Favoritos & Opiniões reunidos</strong>
+        <p data-i18n="profile_card_desc">Gere os teus destinos guardados e acompanha as tuas avaliações sobre as ilhas.</p>
+      </div>
+    </section>
+
+    <!-- Grelha de Informação Pessoal -->
+    <section class="profile-grid" style="padding: 20px 0;">
+      <!-- Coluna de Favoritos -->
+      <div class="profile-panel">
+        <div class="profile-panel-head">
+          <h2 data-i18n="title_favoritos">Os meus Favoritos</h2>
+          <span id="favoriteCount" class="profile-count">0</span>
+        </div>
+        <div id="favoriteList" class="profile-list">
+          <p class="profile-empty" data-i18n="empty_favoritos">Carregando favoritos...</p>
+        </div>
+      </div>
+
+      <!-- Coluna de Avaliações -->
+      <div class="profile-panel">
+        <div class="profile-panel-head">
+          <h2 data-i18n="title_avaliacoes">As minhas Avaliações</h2>
+          <span id="reviewCount" class="profile-count">0</span>
+        </div>
+        <div id="reviewList" class="profile-list">
+          <p class="profile-empty" data-i18n="empty_avaliacoes">Carregando opiniões...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="i18n.js?v=1.1"></script>
+  <script src="perfil.js?v=1.1"></script>
+</body>
+</html>

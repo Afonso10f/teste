@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo em São Tomé e Príncipe | STP Guide</title>
+  <meta name="description" content="Explore as ilhas maravilhosas de São Tomé e Príncipe. Conheça as praias tropicais, roças históricas e hotéis de luxo.">
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+  <!-- Cabeçalho / Navegação -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">STP Guide</a>
+      <ul class="nav-menu">
+        <li><a href="#pontos" class="nav-link" data-i18n="nav_destinos">Destinos</a></li>
+        <li><a href="#hoteis" class="nav-link" data-i18n="nav_hoteis">Hotéis</a></li>
+        <li><a href="#historia" class="nav-link" data-i18n="nav_historia">História</a></li>
+      </ul>
+      <div class="user-area" style="display:flex; align-items:center;">
+        <div id="userArea">
+          <!-- Injetado dinamicamente via JS -->
+          <a href="login.html" class="user-login-btn">Entrar</a>
+        </div>
+        <button id="btnLang" class="btn-guest" style="padding:6px 14px; font-size:0.85rem; border-radius:99px; margin-left:15px; background:transparent; color:inherit; border:1px solid currentColor;" type="button">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-i18n="hero_eyebrow">África Insular · Golfo da Guiné</p>
+        <h1 id="heroTitle">Descubra São Tomé e Príncipe</h1>
+        <p id="heroSubtitle">Um paraíso tropical intocado, com praias discretas, roças históricas e montanhas vulcânicas exuberantes.</p>
+        <div class="hero-actions">
+          <a href="#pontos" class="btn btn-primary" data-i18n="btn_destinos">Ver Destinos</a>
+          <a href="#hoteis" class="btn btn-secondary" data-i18n="btn_hoteis">Onde Ficar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de Destaques Rápidos -->
+    <section class="experience-strip" aria-label="Resumo da Experiência">
+      <article>
+        <span>01</span>
+        <strong data-i18n="exp_title_1">Natureza Rara</strong>
+        <p data-i18n="exp_desc_1">Floresta tropical Ôbo, lagoas azuis e impressionantes agulhas vulcânicas.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <strong data-i18n="exp_title_2">Estadias de Charme</strong>
+        <p data-i18n="exp_desc_2">Hotéis selecionados que oferecem o máximo conforto junto ao Atlântico.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <strong data-i18n="exp_title_3">Cultura & Roças</strong>
+        <p data-i18n="exp_desc_3">Roças de café e cacau históricas e uma gastronomia rica em sabores locais.</p>
+      </article>
+    </section>
+
+    <!-- Pontos Turísticos (Carrossel) -->
+    <section id="pontos">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="kicker_explorar">Explorar</span>
+        <h2 data-i18n="title_destinos">Destinos de Sonho</h2>
+        <p class="subtitle" data-i18n="subtitle_destinos">Uma seleção visual e descritiva dos locais que melhor contam a beleza do arquipélago.</p>
+      </div>
+      <div class="carrossel-container">
+        <div class="carrossel" id="pontosCarousel">
+          <!-- Injetado dinamicamente via JS -->
+          <div class="slide ativo">
+            <img src="imagens/praia.jpg" alt="Carregando">
+            <div class="slide-overlay">
+              <p class="slide-title" data-i18n="loading_destinos">Carregando Destinos...</p>
+            </div>
+          </div>
+        </div>
+        <button class="carrossel-btn prev" id="btnPrev" aria-label="Anterior">&#10094;</button>
+        <button class="carrossel-btn next" id="btnNext" aria-label="Seguinte">&#10095;</button>
+        <div class="carrossel-indicadores" id="pontosIndicadores"></div>
+      </div>
+    </section>
+
+    <!-- Hotéis (Grelha) -->
+    <section id="hoteis">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="kicker_alojamento">Alojamento</span>
+        <h2 data-i18n="title_hoteis">Hotéis com Alma</h2>
+        <p class="subtitle" data-i18n="subtitle_hoteis">Acomodações requintadas e integradas no ecossistema local para relaxar com tranquilidade.</p>
+      </div>
+      <div class="hoteis-grid" id="hoteisGrid">
+        <!-- Injetado dinamicamente via JS -->
+      </div>
+    </section>
+
+    <!-- História do País -->
+    <section id="historia">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="kicker_patrimonio">Património</span>
+        <h2 id="historiaTitle" data-i18n="title_historia">Um Pouco da História</h2>
+        <p class="subtitle" data-i18n="subtitle_historia">Conheça a herança cultural, a independência e a identidade destas ilhas.</p>
+      </div>
+      <div class="historia-content">
+        <div class="historia-text">
+          <p id="historiaP1">São Tomé e Príncipe é um arquipélago localizado no Golfo da Guiné, na costa da África Central. Descoberto por navegadores portugueses no século XV, o país tornou-se um marco mundial na produção e exportação de café e cacau.</p>
+          <p id="historiaP2">A independência foi alcançada a 12 de julho de 1975. Hoje, além da sua história fascinante, as ilhas atraem visitantes de todo o mundo devido à sua biodiversidade única, povo acolhedor e estilo de vida "leve-leve".</p>
+        </div>
+        <div class="historia-facts">
+          <div class="fact">
+            <span class="fact-icon">XV</span>
+            <strong data-i18n="fact_title_1">Descoberta</strong>
+            <p data-i18n="fact_desc_1">Finais do séc. XV</p>
+          </div>
+          <div class="fact">
+            <span class="fact-icon">1975</span>
+            <strong data-i18n="fact_title_2">Independência</strong>
+            <p data-i18n="fact_desc_2">12 de Julho de 1975</p>
+          </div>
+          <div class="fact">
+            <span class="fact-icon">STP</span>
+            <strong data-i18n="fact_title_3">Cultura Viva</strong>
+            <p data-i18n="fact_desc_3">Estilo Leve-Leve</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="voltarTopo" title="Voltar ao Topo" aria-label="Voltar ao Topo">&uarr;</button>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 id="footerTitle">STP Guide</h3>
+        <p id="footerSubtitle">O teu guia de viagens digital para explorar e apaixonar-te por São Tomé e Príncipe.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <a href="#pontos">Pontos Turísticos</a>
+        <a href="#hoteis">Hotéis</a>
+        <a href="#historia">História</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto Oficial</h4>
+        <p id="footerEmail">E-mail: info@turismostp.com</p>
+        <p id="footerPhone">Telefone: +239 222 1234</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopyright">&copy; 2026 STP Guide. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="i18n.js?v=1.1"></script>
+  <script src="script.js?v=1.1"></script>
+</body>
+</html>
